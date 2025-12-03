@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM-Based To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="app-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Practical Labwork</p>
+                <h1>DOM-Based To-Do List</h1>
+                <p class="subtitle">Plan your day, track progress, and celebrate wins.</p>
+            </div>
+            <div class="stats" aria-label="Task statistics">
+                <div class="stat-card">
+                    <span class="stat-label">Total</span>
+                    <span class="stat-value" id="stat-total">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Active</span>
+                    <span class="stat-value" id="stat-active">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Done</span>
+                    <span class="stat-value" id="stat-done">0</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="composer" aria-label="Create a new task">
+            <div class="field-group">
+                <label for="task-title">Task</label>
+                <input id="task-title" type="text" placeholder="e.g. Revise DOM events" maxlength="80" required />
+            </div>
+            <div class="field-row">
+                <label for="task-due" class="sr-only">Due date</label>
+                <input id="task-due" type="date" />
+                <label for="task-priority" class="sr-only">Priority</label>
+                <select id="task-priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <label for="task-category" class="sr-only">Category</label>
+                <input id="task-category" type="text" placeholder="Category" maxlength="20" />
+                <button id="add-task" type="button">Add Task</button>
+            </div>
+            <p class="help-text" id="feedback" aria-live="polite"></p>
+        </section>
+
+        <section class="controls" aria-label="Filters and actions">
+            <div class="filter-group" role="group" aria-label="Task filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <div class="actions">
+                <button id="sort-alpha" type="button">Sort A → Z</button>
+                <button id="clear-completed" type="button">Clear Completed</button>
+            </div>
+        </section>
+
+        <section aria-label="Task list">
+            <ul id="task-list" class="task-list"></ul>
+            <p class="empty-state" id="empty-state">No tasks yet. Add your first mission!</p>
+        </section>
+    </main>
+
+    <template id="task-template">
+        <li class="task-item">
+            <label class="task-main">
+                <input type="checkbox" class="task-toggle" />
+                <span class="task-title"></span>
+            </label>
+            <div class="task-meta">
+                <span class="pill due-pill"></span>
+                <span class="pill priority-pill"></span>
+                <span class="pill category-pill"></span>
+            </div>
+            <div class="task-actions">
+                <button class="icon-btn" data-action="edit" aria-label="Edit task">✏️</button>
+                <button class="icon-btn" data-action="delete" aria-label="Delete task">🗑️</button>
+            </div>
+        </li>
+    </template>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
